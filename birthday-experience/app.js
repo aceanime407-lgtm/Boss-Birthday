@@ -15,7 +15,7 @@
     bird: {
       intro: [
         "I am Chippo",
-        "I am here to wish you a happy birthday",
+        "I heard you miss me so much so i come to say happy birthday",
         "I have a message for you from Pipo G. Do you want to know?"
       ],
       no1: ["Did you say no?", "I think you did it mistakenly. Be a good girl and click yes now."],
