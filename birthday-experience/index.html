@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Happy Birthday, Ashna 🩷</title>
+<meta name="description" content="A little birthday journey for Ashna, from Pipo G.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Background birthday music (single shared instance; started after first user gesture) -->
+<audio id="bgMusic" src="assets/audio/birthday-music.mp3" loop preload="auto" playsinline></audio>
+
+<div id="app" class="phone-shell">
+  <div class="app-view" role="application" aria-label="Birthday experience for Ashna">
+
+    <!-- Mute toggle, always available -->
+    <button id="muteToggle" class="mute-toggle" type="button" aria-label="Toggle sound" aria-pressed="false">
+      <span class="mute-icon" aria-hidden="true">🔊</span>
+    </button>
+
+    <!-- SECTION 1: Welcome -->
+    <section class="screen active" id="screen-welcome" data-section="welcome" style="background-image:url('assets/images/bg-welcome.jpeg')" aria-label="Welcome screen">
+      <div class="screen-inner welcome-inner">
+        <p class="welcome-line">Tap here to begin the journey</p>
+        <button class="tap-me-btn pulse" id="btnWelcome" type="button">TAP ME</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Bear -->
+    <section class="screen" id="screen-bear" data-section="bear" style="background-image:url('assets/images/bear.jpeg')" aria-label="A little bear wants your attention">
+      <div class="screen-inner bear-inner">
+        <button class="bear-hotspot" id="bearHotspot" type="button" aria-label="Pet the bear's head">
+          <span class="sr-only">Tap the bear's head</span>
+        </button>
+        <span class="bear-sign-label" id="bearSignLabel">Pet Me</span>
+        <p class="bear-caption" id="bearCaption" aria-live="polite"></p>
+        <p class="bear-hint" id="bearHint">tap my head 2–3 times</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PIN -->
+    <section class="screen" id="screen-pin" data-section="pin" style="background-image:url('assets/images/bg-welcome.jpeg')" aria-label="Enter the golden numbers">
+      <div class="screen-inner pin-inner">
+        <p class="pin-label">enter golden numbers</p>
+
+        <div class="phone-mock">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
+            <p class="pin-error" id="pinError" aria-live="polite"></p>
+            <div class="keypad" id="keypad">
+              <button class="key" data-key="1" type="button">1</button>
+              <button class="key" data-key="2" type="button">2</button>
+              <button class="key" data-key="3" type="button">3</button>
+              <button class="key" data-key="4" type="button">4</button>
+              <button class="key" data-key="5" type="button">5</button>
+              <button class="key" data-key="6" type="button">6</button>
+              <button class="key" data-key="7" type="button">7</button>
+              <button class="key" data-key="8" type="button">8</button>
+              <button class="key" data-key="9" type="button">9</button>
+              <button class="key key-del" data-key="del" type="button" aria-label="Delete">⌫</button>
+              <button class="key" data-key="0" type="button">0</button>
+              <button class="key key-ghost" data-key="none" type="button" aria-hidden="true" tabindex="-1"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Bird intro -->
+    <section class="screen" id="screen-bird-intro" data-section="bird-intro" style="background-image:url('assets/images/bird-intro.jpeg')" aria-label="A little bird has arrived">
+      <div class="screen-inner bird-intro-inner">
+        <button class="bird-tap-area" id="birdIntroTap" type="button" aria-label="Tap the bird to continue"></button>
+        <p class="bird-hint">tap the bird</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Bird conversation -->
+    <section class="screen" id="screen-bird-chat" data-section="bird-chat" style="background-image:url('assets/images/bird-chippo.jpeg')" aria-label="Chippo has something to say">
+      <div class="screen-inner bird-chat-inner">
+        <div class="speech-bubble" id="birdBubble" aria-live="polite"></div>
+        <div class="bird-choice-buttons" id="birdChoices" hidden>
+          <button class="choice-btn choice-yes" id="btnYes" type="button">YES</button>
+          <button class="choice-btn choice-no" id="btnNo" type="button">NO</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Gift + final message -->
+    <section class="screen" id="screen-gift" data-section="gift" style="background-image:url('assets/images/gift-box.jpeg')" aria-label="A gift for you">
+      <div class="screen-inner gift-inner">
+        <button class="gift-hotspot" id="giftHotspot" type="button" aria-label="Tap to open your gift"></button>
+      </div>
+    </section>
+
+    <!-- Final message overlay (shown after gift opens) -->
+    <section class="screen" id="screen-final" data-section="final" style="background-image:url('assets/images/final-card.jpeg')" aria-label="Your birthday message">
+      <div class="screen-inner final-inner">
+        <div class="final-message-card" id="finalMessageCard">
+          <p class="final-message-text" id="finalMessageText"></p>
+          <p class="final-signature">— Pipo G</p>
+        </div>
+        <button class="restart-btn" id="btnRestart" type="button">Start again 🩷</button>
+      </div>
+    </section>
+
+    <!-- Ended-early overlay -->
+    <div class="overlay hidden" id="endedOverlay" role="alertdialog" aria-live="assertive">
+      <div class="overlay-card">
+        <p class="overlay-title">Chippo flew off in a huff 🐦💨</p>
+        <p class="overlay-text">Looks like the journey ended early. Let's try again from the beginning.</p>
+        <button class="overlay-btn" id="btnRestartFromEnd" type="button">Start again</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

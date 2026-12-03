@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "recipient": "Ashna",
+    "sender": "Pipo G",
+    "theme": "cute-romantic",
+    "colors": {
+      "pink": "#f4c6d7",
+      "deepPink": "#e88fae",
+      "cream": "#fbf1e7",
+      "softPurple": "#cdb4db",
+      "brown": "#7a5c4f"
+    },
+    "pin": "041208"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "type": "lock-screen",
+      "purpose": "Invite the user in with a soft, romantic first impression.",
+      "background": "assets/images/bg-welcome.jpeg",
+      "content": {
+        "line1": "Tap here to begin the journey",
+        "cta": "TAP ME"
+      },
+      "action": "tap-cta",
+      "next": "bear"
+    },
+    {
+      "id": "bear",
+      "type": "character-interaction",
+      "purpose": "Playful warm-up before the PIN gate; establishes a companion character.",
+      "background": "assets/images/bg-welcome.jpeg",
+      "character": "assets/images/bear.jpeg",
+      "content": {
+        "handLabel": "Pet Me",
+        "afterPetDelayMs": 2000,
+        "afterPetLine": "Now you can pass, tap on my head to move to the next path.",
+        "requiredTaps": 2
+      },
+      "action": "tap-head-then-tap-again",
+      "next": "pin"
+    },
+    {
+      "id": "pin",
+      "type": "pin-gate",
+      "purpose": "A gentle secret-code moment before deeper content is revealed.",
+      "background": "assets/images/bg-welcome.jpeg",
+      "content": {
+        "label": "enter golden numbers",
+        "length": 6
+      },
+      "action": "enter-pin",
+      "next": "bird-intro"
+    },
+    {
+      "id": "bird-intro",
+      "type": "character-reveal",
+      "purpose": "Introduce Chippo the bird with soft ambient sound.",
+      "background": "assets/images/bird-intro.jpeg",
+      "action": "tap-bird",
+      "next": "bird-conversation"
+    },
+    {
+      "id": "bird-conversation",
+      "type": "branching-dialogue",
+      "purpose": "Playful will-they-won't-they moment that ends in the gift reveal.",
+      "images": {
+        "calm": "assets/images/bird-chippo.jpeg",
+        "question": "assets/images/bird-question.jpeg",
+        "angry": "assets/images/bird-angry.jpg"
+      },
+      "lines": {
+        "intro": [
+          "I am Chippo",
+          "But you can call me Champa, Baby as well.",
+          "I have a message for you from Pipo G. Do you want to know?"
+        ],
+        "no1": ["Did you say no?", "I think you did it mistakenly. Be a good girl and click yes now."],
+        "no2": ["You are doing it on purpose.", "Tap yes, otherwise I'll not eat."],
+        "no3": ["So you want me to not eat, han?"],
+        "no4": ["Now I'll eat Champa \ud83d\ude08"]
+      },
+      "action": "yes-no-choice",
+      "next": "gift",
+      "failNext": "welcome"
+    },
+    {
+      "id": "gift",
+      "type": "gift-reveal",
+      "purpose": "Final emotional payoff: the gift box opens into the birthday letter.",
+      "closedImage": "assets/images/gift-box.jpeg",
+      "openImage": "assets/images/final-card.jpeg",
+      "content": {
+        "tapLabel": "tap to open",
+        "message": "Happiest Birthday Ashna🥳🎂❤️\n\nFinally madam g ka special day aya❤️ I hope aaj ka din apke liye bohat saari happiness 😊 laughter 😆 whi churail wali aur cute 🥰 si memories lekar aaye 🐥🎀 Keep shining boss and always stay the same crazy person you are✨\n\nDil to ker rha tha b Thora roast kr doon👉🏻👈🏻but kia kron aj control kerna pry ga😭\n\nBut jokes apart, you're genuinely a wonderful person and you deserve all the happiness in the world❤️💐🌺🌹🪷🌺💐💐🪷🌺💐🪷💐💐\n\nMay Allah bless you with endless happiness 💖good health 🌷🌷 khr good health waly Kam nai han ap k 🥲 oh sorry Bhool gya may continue kerta🙆🏻‍♂️\nKha thy oh han may bachi ko Dua dey rha tha😼 Allah pak boss ko success deyn life may💕🌼k mujhy PS5 dila sko or mujhy bech k cheez leny wali nobet end ho jye😭 Allah apki har jaiz dua qabool kare🌷sari likh deta phr ap ka nai pta lgta ap ko gay mafia Pasand aa jaty🙀apke liye har mushkil aasaan kare💖🌺💐🌺💖apko buri nazar aur har pareshani se mehfooz rakhe🥺aur apki zindagi ko hamesha khushiyon aur barkaton se bhar de\nAmeen! 🤲🏻❤️\n\nOnce again, Happy Birthday Madam Boss! 😂👑\nEnjoy your day! 🎀🎉"
+      },
+      "action": "tap-gift",
+      "next": null
+    }
+  ]
+}
